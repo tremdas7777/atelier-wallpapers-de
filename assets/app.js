@@ -74,7 +74,10 @@
       if (divider) divider.style.left = pos + "%";
       if (knob) knob.style.left = pos + "%";
       slider.setAttribute("aria-valuenow", String(Math.round(pos)));
-      slider.setAttribute("aria-valuetext", Math.round(pos) + " % des Originalbildes sichtbar");
+      var valText = window.ATELIER_I18N
+        ? window.ATELIER_I18N.sliderValueText(Math.round(pos))
+        : Math.round(pos) + " % des Originalbildes sichtbar";
+      slider.setAttribute("aria-valuetext", valText);
     }
 
     function fromEvent(ev) {

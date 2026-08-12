@@ -1,36 +1,92 @@
-# Atelier Wallpapers — oferta Alemanha
+# Atelier Wallpapers — Alemanha (DE)
 
-Clone da landing [artelierwallpapers.com](https://artelierwallpapers.com/) adaptado para o mercado alemão:
+Landing + checkout Stripe + download imediato na página de obrigado + painel admin.
 
-- idioma: **alemão (de-DE)**
-- moeda: **Euro (9,90 € e 19,90 €)**
-- pagamento: Einmalzahlung, Klarna em 3x, PayPal, cartão, SEPA
-- páginas legais: Impressum, Datenschutz, AGB, Widerruf (obrigatórias na Alemanha)
+## Resposta rápida: infoproduto e endereço
 
-## Como ver
+**Correto.** Como é um **produto digital** (wallpapers para download), o checkout **não precisa de endereço**. Coletamos apenas:
+
+- **E-mail** (obrigatório — recibo Stripe e identificação do pedido)
+- **Nome** (opcional)
+
+O Stripe Checkout está configurado com `billing_address_collection: "never"`.
+
+---
+
+## Como correr
 
 ```bash
-cd atelier-wallpapers-de
-python3 -m http.server 8080
+cp .env.example .env
+# Edita SESSION_SECRET e BASE_URL no .env
+
+npm install
+npm start
 ```
 
-Abre http://localhost:8080
+- Site: http://localhost:3000  
+- Admin: http://localhost:3000/admin/  
+- Webhook Stripe: `https://teu-dominio.de/api/stripe/webhook`
 
-## Checkout real
+---
 
-1. Cria Payment Links no Stripe (moeda EUR) ou no PayPal/Digistore24.
-2. Cola as URLs em `config.js`:
+## Configuração Stripe (painel admin)
 
-```js
-checkoutEssential: "https://buy.stripe.com/...",
-checkoutPremium: "https://buy.stripe.com/...",
-```
+1. Abre **Admin → Configurações**
+2. Cola as chaves do [Stripe Dashboard](https://dashboard.stripe.com/apikeys):
+   - **Publishable Key** (`pk_...`)
+   - **Secret Key** (`sk_...`)
+3. Cria um **Webhook** apontando para `/api/stripe/webhook` com o evento:
+   - `checkout.session.completed`
+4. Cola o **Webhook Secret** (`whsec_...`) no admin
+5. Faz upload dos ZIPs em **Configurações → Produtos** (ou coloca em `products/`)
 
-Os botões da landing passam a ir direto para o pagamento. Sem esses links, abrem `kasse.html` (checkout visual em euro, para testes).
+---
 
-## Antes de publicar na Alemanha
+## Fluxo de pagamento
 
-- Preenche os dados reais em `impressum.html` (nome, endereço, USt-IdNr.).
-- Confirma se vais usar § 19 UStG (Kleinunternehmer) ou IVA alemão.
-- Liga um processador de pagamento europeu (Stripe, PayPal, Klarna).
-- Troca o e-mail `kontakt@atelierwallpapers.de` pelo teu.
+1. Cliente escolhe plano na landing → `kasse.html`
+2. Preenche e-mail (+ nome opcional) → redirecionado ao **Stripe Checkout**
+3. Após pagamento confirmado:
+   - O **webhook** marca o pedido como `paid`
+   - O cliente vê `success.html` com botão **Jetzt herunterladen**
+4. O download usa um token válido por 7 dias (`/api/download/:token`)
+
+---
+
+## Painel admin (português)
+
+Acesso: http://localhost:3000/admin/
+
+| Secção | Função |
+|--------|--------|
+| **Dashboard** | Receita, pedidos hoje, visitas, status Stripe/produtos |
+| **Live View** | Feed em tempo real (pedidos + visitas) |
+| **Pedidos** | Lista de todos os pedidos |
+| **Análises** | Gráficos de receita e tráfego (30 dias) |
+| **Configurações** | Chaves Stripe, upload ZIP, preços |
+
+---
+
+## Produtos digitais
+
+Coloca os ficheiros finais aqui:
+
+- `products/essentiell/Atelier-Essential.zip`
+- `products/premium/Atelier-Premium.zip`
+
+(Existem ZIPs placeholder para testes.)
+
+---
+
+## Segurança
+
+- Rotas sensíveis bloqueadas (`/data`, `/server`, `/products`, etc.)
+- Chaves Stripe mascaradas no admin
+- `SESSION_SECRET` obrigatório no `.env`
+- Download só após pagamento confirmado + token com expiração
+
+---
+
+## i18n
+
+Landing em alemão (DE) com inglês (EN) via `assets/i18n.js`.
