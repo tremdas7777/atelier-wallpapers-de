@@ -1,0 +1,76 @@
+/* Ajustes da versão alemã */
+.hidden { display: none !important; }
+#social-track {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+#social-track > * {
+  scroll-snap-align: start;
+}
+#sticky-cta.translate-y-0 {
+  transform: translateY(0);
+}
+.legal-page {
+  min-height: 100dvh;
+  background: var(--grad-hero);
+  color: var(--foreground);
+}
+.legal-wrap {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 6rem;
+}
+.legal-wrap h1 {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 500;
+  margin: 1.5rem 0 1rem;
+}
+.legal-wrap h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.5rem;
+  color: var(--gold);
+}
+.legal-wrap p, .legal-wrap li {
+  color: var(--muted-foreground);
+  line-height: 1.7;
+  font-size: 0.95rem;
+  margin: 0.6rem 0;
+}
+.legal-wrap ul { padding-left: 1.2rem; list-style: disc; }
+.legal-wrap a { color: var(--gold); text-decoration: underline; }
+.kasse-card {
+  background: color-mix(in srgb, var(--muted) 85%, transparent);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(12px);
+}
+.kasse-input {
+  width: 100%;
+  background: rgba(0,0,0,.25);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: .6rem;
+  padding: .75rem .9rem;
+  color: var(--foreground);
+  font-size: .95rem;
+}
+.kasse-input:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: .75rem;
+  padding: .85rem 1rem;
+  cursor: pointer;
+}
+.pay-option input { accent-color: var(--gold); }
+.pay-option.is-active {
+  border-color: color-mix(in srgb, var(--gold) 55%, transparent);
+  box-shadow: var(--shadow-gold);
+}

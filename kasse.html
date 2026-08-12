@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="de-DE">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Kasse — Atelier Wallpapers</title>
+  <link rel="icon" href="favicon.png" type="image/png"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karla:wght@300;400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&amp;display=swap"/>
+  <link rel="stylesheet" href="assets/styles.css"/>
+  <link rel="stylesheet" href="assets/de.css"/>
+</head>
+<body class="legal-page text-foreground">
+  <header class="mx-auto flex max-w-7xl items-center justify-between px-6 py-6">
+    <a href="index.html"><img src="assets/artelier-logo-tkncU2qU.webp" alt="Artelier Wallpapers" class="h-16 w-auto md:h-20"/></a>
+    <a href="index.html#oferta" class="text-[12px] uppercase tracking-[0.25em] hover:text-gold">Zurück zum Angebot</a>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-6 pb-20">
+    <p class="text-[11px] font-semibold uppercase tracking-[0.35em] text-gold">Kasse</p>
+    <h1 class="mt-3 font-serif text-4xl md:text-5xl">Sichere Zahlung in Euro</h1>
+    <p class="mt-3 max-w-xl text-muted-foreground">Einmalzahlung, ohne Abo. Download sofort nach der Bestätigung.</p>
+
+    <div class="mt-10 grid gap-8 md:grid-cols-5">
+      <form id="kasse-form" class="kasse-card md:col-span-3 space-y-4">
+        <h2 class="text-lg font-semibold">Deine Daten</h2>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="block text-sm">Vorname
+            <input class="kasse-input mt-1" name="fn" required autocomplete="given-name"/>
+          </label>
+          <label class="block text-sm">Nachname
+            <input class="kasse-input mt-1" name="ln" required autocomplete="family-name"/>
+          </label>
+        </div>
+        <label class="block text-sm">E-Mail
+          <input class="kasse-input mt-1" type="email" name="em" required autocomplete="email"/>
+        </label>
+        <label class="block text-sm">Straße und Hausnummer
+          <input class="kasse-input mt-1" name="street" required autocomplete="street-address"/>
+        </label>
+        <div class="grid gap-4 sm:grid-cols-3">
+          <label class="block text-sm sm:col-span-1">PLZ
+            <input class="kasse-input mt-1" name="zp" required autocomplete="postal-code"/>
+          </label>
+          <label class="block text-sm sm:col-span-2">Ort
+            <input class="kasse-input mt-1" name="ct" required autocomplete="address-level2"/>
+          </label>
+        </div>
+        <label class="block text-sm">Land
+          <select class="kasse-input mt-1" name="country">
+            <option value="DE" selected>Deutschland</option>
+            <option value="AT">Österreich</option>
+            <option value="CH">Schweiz</option>
+          </select>
+        </label>
+
+        <h2 class="pt-4 text-lg font-semibold">Zahlungsart</h2>
+        <label class="pay-option is-active"><input type="radio" name="pay" value="card" checked/> Kreditkarte</label>
+        <label class="pay-option"><input type="radio" name="pay" value="paypal"/> PayPal</label>
+        <label class="pay-option"><input type="radio" name="pay" value="klarna"/> Klarna (auch in 3 Raten)</label>
+        <label class="pay-option"><input type="radio" name="pay" value="sepa"/> SEPA-Lastschrift</label>
+
+        <label class="mt-4 flex gap-3 text-sm text-muted-foreground">
+          <input type="checkbox" name="digital" required class="mt-1" style="accent-color:var(--gold)"/>
+          <span>Ich stimme zu, dass der Download sofort beginnt, und weiß, dass ich damit mein Widerrufsrecht für diese digitalen Inhalte verliere. (<a href="widerruf.html" class="text-gold underline">Widerrufsbelehrung</a>)</span>
+        </label>
+        <label class="flex gap-3 text-sm text-muted-foreground">
+          <input type="checkbox" name="agb" required class="mt-1" style="accent-color:var(--gold)"/>
+          <span>Ich akzeptiere die <a href="agb.html" class="text-gold underline">AGB</a> und die <a href="datenschutz.html" class="text-gold underline">Datenschutzerklärung</a>.</span>
+        </label>
+
+        <button id="pay-btn" type="submit" class="mt-4 w-full rounded-full bg-gold px-6 py-4 text-sm font-bold uppercase tracking-wider text-background transition hover:scale-[1.01]">
+          Jetzt kaufen — <span id="btn-price">9,90 €</span>
+        </button>
+        <p class="text-center text-xs text-muted-foreground">100 % sichere Zahlung · SSL · Zahlung in EUR</p>
+      </form>
+
+      <aside class="kasse-card md:col-span-2 h-fit">
+        <p class="text-[11px] uppercase tracking-[0.3em] text-gold">Bestellung</p>
+        <h2 id="plan-name" class="mt-2 text-xl font-semibold">Essenzielle Kollektion</h2>
+        <p id="plan-desc" class="mt-2 text-sm text-muted-foreground">100 Wallpapers in 4K für Laptop und Smartphone. Sofortiger Download.</p>
+        <div class="mt-6 flex items-end justify-between border-t border-white/10 pt-4">
+          <span class="text-sm text-muted-foreground">Gesamt (EUR)</span>
+          <span id="plan-price" class="text-3xl font-semibold">9,90 €</span>
+        </div>
+        <ul class="mt-5 space-y-2 text-sm text-muted-foreground" id="plan-perks"></ul>
+        <p class="mt-6 text-xs text-muted-foreground">Rechnungsstellung in Euro. Für Deutschland gilt die gesetzliche MwSt. gemäß Impressum.</p>
+      </aside>
+    </div>
+
+    <div id="kasse-ok" class="kasse-card mt-10 hidden text-center">
+      <p class="text-[11px] uppercase tracking-[0.3em] text-gold">Bestellung angelegt</p>
+      <h2 class="mt-3 font-serif text-3xl">Danke. Dein Zugang ist bereit.</h2>
+      <p class="mx-auto mt-3 max-w-lg text-muted-foreground">Verbinde als Nächstes Stripe, PayPal oder Digistore24 in <code>config.js</code>, damit echte Zahlungen in Euro angenommen werden. Die Kundendaten wurden lokal nur in diesem Browser gehalten.</p>
+      <a href="index.html" class="mt-6 inline-block rounded-full bg-white px-8 py-3 text-sm font-semibold text-background">Zurück zur Galerie</a>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.ATELIER_CONFIG || {};
+      var params = new URLSearchParams(location.search);
+      var plan = (params.get("plan") || "essentiell").toLowerCase();
+      if (plan !== "premium") plan = "essentiell";
+
+      if (plan === "essentiell" && cfg.checkoutEssential) {
+        location.replace(cfg.checkoutEssential);
+        return;
+      }
+      if (plan === "premium" && cfg.checkoutPremium) {
+        location.replace(cfg.checkoutPremium);
+        return;
+      }
+
+      var data = {
+        essentiell: {
+          name: "Essenzielle Kollektion",
+          price: "9,90 €",
+          desc: "100 Wallpapers in 4K für Laptop und Smartphone. Sofortiger Download.",
+          perks: ["100 Wallpapers in 4K", "Mac, Windows, iPhone und Android", "Sofortiger Download", "14 Tage Geld-zurück-Garantie"]
+        },
+        premium: {
+          name: "Premium-Kollektion",
+          price: "19,90 €",
+          desc: "Über 200 Wallpapers in 4K, Ultrawide, iPad, Sperrbildschirm und Bonus-Guide.",
+          perks: ["Über 200 Wallpapers in 4K", "Ultrawide, iPad, Sperrbildschirm", "Bonus-Guide", "30 Tage erweiterte Garantie"]
+        }
+      }[plan];
+
+      document.getElementById("plan-name").textContent = data.name;
+      document.getElementById("plan-desc").textContent = data.desc;
+      document.getElementById("plan-price").textContent = data.price;
+      document.getElementById("btn-price").textContent = data.price;
+      var ul = document.getElementById("plan-perks");
+      data.perks.forEach(function (p) {
+        var li = document.createElement("li");
+        li.textContent = "✓ " + p;
+        ul.appendChild(li);
+      });
+
+      document.querySelectorAll(".pay-option").forEach(function (lab) {
+        lab.addEventListener("click", function () {
+          document.querySelectorAll(".pay-option").forEach(function (x) { x.classList.remove("is-active"); });
+          lab.classList.add("is-active");
+        });
+      });
+
+      document.getElementById("kasse-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        document.getElementById("kasse-form").classList.add("hidden");
+        document.querySelector("aside").classList.add("hidden");
+        document.getElementById("kasse-ok").classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
