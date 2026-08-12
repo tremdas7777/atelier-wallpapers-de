@@ -67,7 +67,7 @@ export async function createCheckoutSession({
       order_uid: orderUid,
       customer_name: customerName || "",
     },
-    billing_address_collection: "never",
+    billing_address_collection: "auto",
     phone_number_collection: { enabled: false },
     allow_promotion_codes: true,
     success_url: successUrl,
